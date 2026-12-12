@@ -1,6 +1,6 @@
 ﻿namespace Assets.MyLearnProject.Scripts
 {
-    public class Scull : PopUp
+    public class Skull : PopUp
     {
         public override void Use()
         {

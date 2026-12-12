@@ -10,14 +10,9 @@ namespace Assets.MyLearnProject.Scripts
         private static readonly int IsDyingHash = Animator.StringToHash("IsDying");
         private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
 
-        [SerializeField] private GameManager _gameManager;
-
         [SerializeField] private AudioClip _deathSound;
         [SerializeField] private AudioClip _escapeSound;
         [SerializeField] private float _volume;
-        public AudioClip DeathSound => _deathSound;
-        public float Volume => _volume;
-
         [SerializeField] private Animator _animator;
         [SerializeField] private CapsuleCollider _collider;
         [SerializeField] private int _heightChangeValue = 5;
@@ -31,6 +26,7 @@ namespace Assets.MyLearnProject.Scripts
         [SerializeField] private int _maxEscapeDelay = 5;
         [SerializeField] private int _minEscapeDelay = 0;
         private Transform _gatesTransform;
+        private AudioSystem _audioSystem;
         private bool _isDying;
 
         public event Action<Enemy> EnemyKilled;
@@ -44,30 +40,28 @@ namespace Assets.MyLearnProject.Scripts
             Invoke(nameof(StartEscapingLoop), pause);
         }
 
-        public void Init(Transform gates, float waveNumber, GameManager gameManager)
+        private void OnDisable()
         {
-            _gameManager = gameManager;
+            CancelInvoke();
+            StopAllCoroutines();
+        }
+
+        public void Init(Transform gates, float waveNumber, AudioSystem audioSystem)
+        {
+            _audioSystem = audioSystem;
             _gatesTransform = gates;
             _enemySpeed *= waveNumber;
         }
 
         public void Die()
-        {  
+        {
             _collider.enabled = false;
             _isDying = true;
-            StartCoroutine(PauseRoutine(1.17f));
             _animator.SetBool(IsWalkingHash, false);
             _animator.SetTrigger(IsDyingHash);
-          
-          
-
             Invoke(nameof(DeactivateEnemy), _deactivateTime);
         }
 
-        private IEnumerator PauseRoutine(float pause)
-        {
-            yield return new WaitForSeconds(pause);
-        }
         private void StartEscapingLoop()
         {
             _animator.SetTrigger(IsEscapingHash);
@@ -76,7 +70,7 @@ namespace Assets.MyLearnProject.Scripts
 
         private void DeactivateEnemy()
         {
-              _gameManager.PlayEnemySound(_deathSound, _volume);
+            _audioSystem.PlaySoundEffect(_deathSound, _volume);
             gameObject.SetActive(false);
             EnemyKilled?.Invoke(this);
         }
@@ -119,7 +113,7 @@ namespace Assets.MyLearnProject.Scripts
                 yield return null;
             }
 
-            _gameManager.PlayEnemySound(_escapeSound, _volume);
+            _audioSystem.PlaySoundEffect(_escapeSound, _volume);
             gameObject.SetActive(false);
             EnemyEscaped?.Invoke();
 
