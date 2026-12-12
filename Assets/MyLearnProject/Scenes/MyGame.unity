@@ -599,7 +599,7 @@ MonoBehaviour:
   _animationDuration: 1.17
   _audio: {fileID: 361577113}
   _hitAudio: {fileID: 8300000, guid: b98b89b009fe4fe47a9e51ed969cf1a1, type: 3}
-  _popUpAudio: {fileID: 0}
+  _popUpAudio: {fileID: 8300000, guid: ca7aececce7aa48e0bc07b33d575a5f1, type: 3}
 --- !u!136 &361577111
 CapsuleCollider:
   m_ObjectHideFlags: 0

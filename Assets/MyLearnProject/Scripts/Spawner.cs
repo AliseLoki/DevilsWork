@@ -31,16 +31,11 @@ namespace Assets.MyLearnProject.Scripts
             SpawnSculls();
             SpawnEnemies();
             SpawnPopUps();
-        }
-
-        private void OnDisable()
-        {
-            //_player.EnemyKilled -= OnEnemyKilled;
+            ActivatePopUp();
         }
 
         private void OnEnemyKilled(Enemy enemy)
         {
-           // _gameManager.PlayEnemyDeathSound(enemy.DeathSound, enemy.Volume);
             ActivateScull(enemy.transform);
 
             if (!CheckActiveEnemies()) ActivateEnemies();

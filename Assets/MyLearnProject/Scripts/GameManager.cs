@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Assets.MyLearnProject.Scripts
 {
@@ -26,6 +23,12 @@ namespace Assets.MyLearnProject.Scripts
         {
             _player.ScullIsPicked -= OnScullIsPicked;
             _player.HeartIsPicked += OnHeartIsPicked;
+        }
+
+        private void Start()
+        {
+            _ui.UpdateHeartText(_heart);
+            _ui.UpdateScullsText(_score);
         }
 
         public void PlayEnemySound(AudioClip clip, float volume)
