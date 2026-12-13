@@ -6,10 +6,6 @@ namespace Assets.MyLearnProject.Scripts
 {
     public class Enemy : MonoBehaviour
     {
-        private static readonly int IsEscapingHash = Animator.StringToHash("IsEscaping");
-        private static readonly int IsDyingHash = Animator.StringToHash("IsDying");
-        private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
-
         [SerializeField] private AudioClip _deathSound;
         [SerializeField] private AudioClip _escapeSound;
         [SerializeField] private float _volume;
@@ -25,12 +21,20 @@ namespace Assets.MyLearnProject.Scripts
         [SerializeField] private float _deactivateTime = 3;
         [SerializeField] private int _maxEscapeDelay = 5;
         [SerializeField] private int _minEscapeDelay = 0;
+
+        private EnemyAnimator _enemyAnimator;
         private Transform _gatesTransform;
         private AudioSystem _audioSystem;
+        private Transform _startTransform;
         private bool _isDying;
 
         public event Action<Enemy> EnemyKilled;
         public event Action EnemyEscaped;
+
+        private void Awake()
+        {
+            _enemyAnimator = new(_animator);
+        }
 
         private void OnEnable()
         {
@@ -46,6 +50,27 @@ namespace Assets.MyLearnProject.Scripts
             StopAllCoroutines();
         }
 
+        public void InitPrefab(AudioSystem audioSystem, Transform spawnPos)
+        {
+            _audioSystem = audioSystem;
+            _startTransform = spawnPos;
+        }
+
+        public void InitGates( Transform gate)
+        {
+            _gatesTransform = gate;
+        }
+
+        public void UpdatePosition()
+        {
+            transform.position = _startTransform.position;
+        }
+
+        public void IncreaseSpeed(int wave)
+        {
+            _enemySpeed *= wave;
+        }
+
         public void Init(Transform gates, float waveNumber, AudioSystem audioSystem)
         {
             _audioSystem = audioSystem;
@@ -57,14 +82,13 @@ namespace Assets.MyLearnProject.Scripts
         {
             _collider.enabled = false;
             _isDying = true;
-            _animator.SetBool(IsWalkingHash, false);
-            _animator.SetTrigger(IsDyingHash);
+            _enemyAnimator.SetDyingAnimation();
             Invoke(nameof(DeactivateEnemy), _deactivateTime);
         }
 
         private void StartEscapingLoop()
         {
-            _animator.SetTrigger(IsEscapingHash);
+            _enemyAnimator.SetEscapingAnimation();
             StartCoroutine(MoveUpRoutine(_height, _stickingOutDuration));
         }
 
@@ -92,7 +116,7 @@ namespace Assets.MyLearnProject.Scripts
 
         private IEnumerator EscapeRoutine()
         {
-            _animator.SetBool(IsWalkingHash, true);
+            _enemyAnimator.SetWalkingAnimation();
 
             while (Vector3.Distance(transform.position, _gatesTransform.position) > _minDistance)
             {

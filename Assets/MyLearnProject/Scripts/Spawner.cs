@@ -34,96 +34,96 @@ namespace Assets.MyLearnProject.Scripts
 
         public void StartGame()
         {
-            SpawnSculls();
-            SpawnEnemies();
-            SpawnPopUps();
-            ActivatePopUp();
+        //    SpawnSculls();
+        //    SpawnEnemies();
+        //    SpawnPopUps();
+        //    ActivatePopUp();
         }
 
-        private void OnEnemyKilled(Enemy enemy)
-        {
-            ActivateScull(enemy.transform);
+        //private void OnEnemyKilled(Enemy enemy)
+        //{
+        //    ActivateScull(enemy.transform);
 
-            if (!CheckActiveEnemies()) ActivateEnemies();
-        }
+        //    if (!CheckActiveEnemies()) ActivateEnemies();
+        //}
 
-        private bool CheckActiveEnemies()
-        {
-            foreach (var enemy in _enemiesPool)
-            {
-                if (enemy.gameObject.activeSelf)
-                    return true;
-            }
+        //private bool CheckActiveEnemies()
+        //{
+        //    foreach (var enemy in _enemiesPool)
+        //    {
+        //        if (enemy.gameObject.activeSelf)
+        //            return true;
+        //    }
 
-            return false;
-        }
+        //    return false;
+        //}
 
-        private void SpawnEnemies()
-        {
-            for (int i = 0; i < _enemiesAmount; i++)
-            {
-                Enemy enemy = Instantiate(_enemyPrefab);
-                _enemiesPool.Add(enemy);
+        //private void SpawnEnemies()
+        //{
+        //    for (int i = 0; i < _enemiesAmount; i++)
+        //    {
+        //        Enemy enemy = Instantiate(_enemyPrefab);
+        //        _enemiesPool.Add(enemy);
 
-                _enemiesPool[i].Init(_gates[Random.Range(0, _gatesAmount)], _enemiesWave, _audioSystem);
-                _enemiesPool[i].transform.position = _cauldron[i].position;
-                _enemiesPool[i].EnemyKilled += OnEnemyKilled;
-                _enemiesPool[i].EnemyEscaped += OnEnemyEscaped;
-            }
-        }
+        //        _enemiesPool[i].Init(_gates[Random.Range(0, _gatesAmount)], _enemiesWave, _audioSystem);
+        //        _enemiesPool[i].transform.position = _cauldron[i].position;
+        //        _enemiesPool[i].EnemyKilled += OnEnemyKilled;
+        //        _enemiesPool[i].EnemyEscaped += OnEnemyEscaped;
+        //    }
+        //}
 
-        private void OnEnemyEscaped()
-        {
-            _gameManager.UpdateHearts();
-            if (!CheckActiveEnemies()) ActivateEnemies();
-        }
+        //private void OnEnemyEscaped()
+        //{
+        //    _gameManager.UpdateHearts();
+        //    if (!CheckActiveEnemies()) ActivateEnemies();
+        //}
 
-        private void SpawnSculls()
-        {
-            for (int i = 0; i < _scullsAmount; i++)
-            {
-                Skull scull = Instantiate(_scullPrefab);
-                _scullsPool.Add(scull);
-                _scullsPool[i].gameObject.SetActive(false);
-            }
-        }
+        //private void SpawnSculls()
+        //{
+        //    for (int i = 0; i < _scullsAmount; i++)
+        //    {
+        //        Skull scull = Instantiate(_scullPrefab);
+        //        _scullsPool.Add(scull);
+        //        _scullsPool[i].gameObject.SetActive(false);
+        //    }
+        //}
 
-        private void ActivateScull(Transform skullTransform)
-        {
-            Skull newScull = null;
+        //private void ActivateScull(Transform skullTransform)
+        //{
+        //    Skull newScull = null;
 
-            foreach (var scull in _scullsPool)
-            {
-                if (!scull.gameObject.activeSelf)
-                {
-                    scull.transform.position = skullTransform.position;
-                    scull.gameObject.SetActive(true);
-                    newScull = scull;
-                    return;
-                }
-            }
+        //    foreach (var scull in _scullsPool)
+        //    {
+        //        if (!scull.gameObject.activeSelf)
+        //        {
+        //            scull.transform.position = skullTransform.position;
+        //            scull.gameObject.SetActive(true);
+        //            newScull = scull;
+        //            return;
+        //        }
+        //    }
 
-            if (newScull == null)
-            {
-                Skull scull = Instantiate(_scullPrefab);
-                scull.transform.position = skullTransform.position;
-                _scullsPool.Add(scull);
-                scull.gameObject.SetActive(true);
-            }
-        }
+        //    if (newScull == null)
+        //    {
+        //        Skull scull = Instantiate(_scullPrefab);
+        //        scull.transform.position = skullTransform.position;
+        //        _scullsPool.Add(scull);
+        //        scull.gameObject.SetActive(true);
+        //    }
+        //}
 
-        private void ActivateEnemies()
-        {
-            _enemiesWave += _speedModifier;
-            ActivatePopUp();
+        //private void ActivateEnemies()
+        //{
+        //    _enemiesWave += _speedModifier;
+        //    ActivatePopUp();
 
-            for (int i = 0; i < _enemiesPool.Count; i++)
-            {
-                _enemiesPool[i].Init(_gates[Random.Range(0, _gatesAmount)], _enemiesWave, _audioSystem);
-                _enemiesPool[i].transform.position = _cauldron[i].position;
-                _enemiesPool[i].gameObject.SetActive(true);
-            }
-        }
+        //    for (int i = 0; i < _enemiesPool.Count; i++)
+        //    {
+        //        _enemiesPool[i].Init(_gates[Random.Range(0, _gatesAmount)], _enemiesWave, _audioSystem);
+        //        _enemiesPool[i].transform.position = _cauldron[i].position;
+        //        _enemiesPool[i].gameObject.SetActive(true);
+        //    }
+        //}
 
         private void SpawnPopUps()
         {

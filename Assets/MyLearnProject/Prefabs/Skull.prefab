@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 765657284024457873}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.92387956, z: 0.38268343, w: 0}
-  m_LocalPosition: {x: 0, y: 0.39, z: 0.043488424}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0.043488424}
   m_LocalScale: {x: 3.5, y: 3.5, z: 3.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -116,13 +116,14 @@ GameObject:
   - component: {fileID: 990847396607720775}
   - component: {fileID: 6573948569116101358}
   - component: {fileID: 2960188007128464349}
+  - component: {fileID: 5407037471857446970}
   m_Layer: 0
   m_Name: Skull
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &990847396607720775
 Transform:
   m_ObjectHideFlags: 0
@@ -174,3 +175,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.Scull
   _pickUpSound: {fileID: 8300000, guid: 3a82b4dbe2baed54bb3bb473e6a03ea1, type: 3}
   _volume: 1
+--- !u!114 &5407037471857446970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3478996918750704805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69983927214b06d49b56881646b1d3f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.Rotator
+  _rotationSpeed: 130
