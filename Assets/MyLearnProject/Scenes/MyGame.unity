@@ -3717,7 +3717,7 @@ GameObject:
   - component: {fileID: 693726822}
   - component: {fileID: 693726821}
   m_Layer: 5
-  m_Name: ScullsText
+  m_Name: SkullsText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3762,9 +3762,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Souls:
-
-'
+  m_text: 'Skulls:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8abe1e37fe7bf433896970245b936749, type: 2}
   m_sharedMaterial: {fileID: 21175996417216586, guid: 8abe1e37fe7bf433896970245b936749, type: 2}
@@ -6580,12 +6578,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cee85e377f8bde44ac39cadd3cb8fe2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.GameManager
-  _audioSystem: {fileID: 1173531642}
-  _enemySpawner: {fileID: 1850603645}
+  _audio: {fileID: 1173531642}
+  _catalog: {fileID: 11400000, guid: 12d087785573ed042a9532d315fbc444, type: 2}
+  _spawner: {fileID: 1850603647}
   _player: {fileID: 361577110}
   _ui: {fileID: 2144249268}
-  _score: 0
-  _heart: 0
+  _playerData:
+    _maxHeart: 13
 --- !u!4 &868107623
 Transform:
   m_ObjectHideFlags: 0
@@ -6594,7 +6593,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 868107621}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -9890,7 +9889,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1611702472}
   m_CullTransparentMesh: 1
---- !u!1 &1737839016
+--- !u!1 &1707187081
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -9898,70 +9897,135 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1737839017}
-  - component: {fileID: 1737839018}
-  m_Layer: 0
-  m_Name: Spawner
+  - component: {fileID: 1707187082}
+  - component: {fileID: 1707187084}
+  - component: {fileID: 1707187083}
+  m_Layer: 5
+  m_Name: WaveText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1737839017
-Transform:
+--- !u!224 &1707187082
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1737839016}
-  serializedVersion: 2
+  m_GameObject: {fileID: 1707187081}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2144249267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1737839018
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 965, y: -50}
+  m_SizeDelta: {x: 300, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1707187083
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1737839016}
+  m_GameObject: {fileID: 1707187081}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2b0fbc8dfa6cd54e91e94fe783640b6, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.Spawner
-  _popUpsPool: []
-  _scullsPool: []
-  _enemiesPool: []
-  _enemyPrefab: {fileID: 8583365831819785706, guid: 3e17f373d47719d4d89bde7511ef2632, type: 3}
-  _scullPrefab: {fileID: 2960188007128464349, guid: 413e42ed410182d41a693f4442520adf, type: 3}
-  _popUps:
-  - {fileID: 5369161350437161256, guid: 32a6bafea2ec8c74e8455ea224befb6c, type: 3}
-  - {fileID: 3532428235709287577, guid: b36f79df0365a964b921e62c0def9634, type: 3}
-  _audioSystem: {fileID: 1173531642}
-  _player: {fileID: 361577110}
-  _gameManager: {fileID: 868107622}
-  _bonusPlatform: {fileID: 7090934273294510404}
-  _cauldron:
-  - {fileID: 5734118639052536728}
-  - {fileID: 1189893775}
-  - {fileID: 763596899}
-  - {fileID: 2050584473}
-  - {fileID: 5734118640182404279}
-  _gates:
-  - {fileID: 543450653609235390}
-  - {fileID: 543450651716633804}
-  _enemiesAmount: 5
-  _gatesAmount: 2
-  _scullsAmount: 0
-  _enemiesWave: 1
-  _speedModifier: 0.3
-  _bonusHeightOffset: 0.2
-  _maxPopUpAmount: 5
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'Wave: '
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8abe1e37fe7bf433896970245b936749, type: 2}
+  m_sharedMaterial: {fileID: 21175996417216586, guid: 8abe1e37fe7bf433896970245b936749, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 68.5
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1707187084
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707187081}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1844491783
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10049,37 +10113,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1850603646}
-  - component: {fileID: 1850603645}
+  - component: {fileID: 1850603647}
   m_Layer: 0
-  m_Name: EnemySpawner
+  m_Name: Spawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1850603645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1850603644}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23eb901371d6665439470ad7b322aeed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.Infrastructure.GlobalSpawner
-  _catalog: {fileID: 11400000, guid: 12d087785573ed042a9532d315fbc444, type: 2}
-  _gates:
-  - {fileID: 543450653609235392}
-  - {fileID: 543450651716633806}
-  _cauldrons:
-  - {fileID: 5734118639052536728}
-  - {fileID: 1189893775}
-  - {fileID: 763596899}
-  - {fileID: 2050584473}
-  - {fileID: 5734118640182404279}
-  _audio: {fileID: 1173531642}
 --- !u!4 &1850603646
 Transform:
   m_ObjectHideFlags: 0
@@ -10103,6 +10144,28 @@ Transform:
   - {fileID: 7576144783843587070}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1850603647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850603644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 818c3ce5e3cdd9f48aef55561c884be8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.Infrastructure.Spawner
+  _gates:
+  - {fileID: 543450651716633806}
+  - {fileID: 543450653609235392}
+  _cauldrons:
+  - {fileID: 5734118639052536728}
+  - {fileID: 1189893775}
+  - {fileID: 763596899}
+  - {fileID: 2050584473}
+  - {fileID: 5734118640182404279}
+  _bonusPlatform: {fileID: 7576144783843587070}
 --- !u!1 &2020641076
 GameObject:
   m_ObjectHideFlags: 0
@@ -10342,7 +10405,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2144249264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10420,6 +10483,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1611702473}
+  - {fileID: 1707187082}
   - {fileID: 693726820}
   - {fileID: 614765481}
   - {fileID: 477297651}
@@ -10444,6 +10508,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.UI
   _skullTMP: {fileID: 693726821}
   _heartTMP: {fileID: 1611702474}
+  _waveTMP: {fileID: 1707187083}
   _gameOverText: {fileID: 614765482}
   _restartButton: {fileID: 477297652}
 --- !u!23 &246547991962508997
@@ -13376,7 +13441,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1289960687327132697, guid: 4803056ce7a6c874a8d21072ebf38e6d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.22
       objectReference: {fileID: 0}
     - target: {fileID: 1289960687327132697, guid: 4803056ce7a6c874a8d21072ebf38e6d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -13877,8 +13942,7 @@ SceneRoots:
   - {fileID: 2144249267}
   - {fileID: 2020641077}
   - {fileID: 361577109}
-  - {fileID: 868107623}
-  - {fileID: 1737839017}
   - {fileID: 2107600960}
   - {fileID: 1173531641}
+  - {fileID: 868107623}
   - {fileID: 1850603646}

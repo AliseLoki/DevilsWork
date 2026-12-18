@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.MyLearnProject.Scripts
+namespace Assets.MyLearnProject.Scripts.PlayerScripts
 {
     public class PlayerAnimator
     {

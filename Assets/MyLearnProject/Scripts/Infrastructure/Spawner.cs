@@ -1,45 +1,51 @@
-﻿using System;
+﻿using Assets.MyLearnProject.Scripts.Data;
+using Assets.MyLearnProject.Scripts.Enemies;
+using Assets.MyLearnProject.Scripts.PopUps;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.MyLearnProject.Scripts.Infrastructure
 {
-    public class EnemySpawner : MonoBehaviour
+    public class Spawner : MonoBehaviour
     {
-        [SerializeField] private PrefabsCatalog _catalog;
-
         [Header("ObjectsInScene")]
         [SerializeField] private List<Gate> _gates;
         [SerializeField] private List<Transform> _cauldrons;
-        [SerializeField] private AudioSystem _audio;
+        [SerializeField] private Transform _bonusPlatform;
 
         private Fabrica _fabrica;
         private Pool _pool;
+        private PrefabsCatalog _catalog;
+        private AudioSystem _audio;
 
         private int _wave = 0;
         private bool _isGameOver = false;
 
         public event Action EnemyEscaped;
+        public event Action<int> WaveStarted;
 
         private void OnDestroy()
         {
             UnsubscribeFromEnemiesEvents();
         }
 
-        public void Init(Pool pool, Fabrica fabrica)
+        public void Init(Pool pool, Fabrica fabrica, PrefabsCatalog catalog, AudioSystem audio)
         {
             _pool = pool;
             _fabrica = fabrica;
+            _catalog = catalog;
+            _audio = audio;
         }
 
         public void StartGame()
         {
             _pool.AddEnemies(_fabrica.CreateEnemies(_audio, _cauldrons, _catalog.Enemy));
             _pool.AddSkulls(_fabrica.CreateSkulls(_catalog.Skull, _catalog.SkullsAmount));
+            _pool.AddPopUps(_fabrica.CreatePopUps(_catalog.PopUps, _bonusPlatform));
 
             SubscribeToEnemiesEvents();
-
-            ActivateEnemies(_gates, _wave);
+            ActivateEnemies(_gates);
         }
 
         public void StopGame()
@@ -47,19 +53,20 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
             _isGameOver = true;
         }
 
-        private void ActivateEnemies(List<Gate> gates, int wave)
+        private void ActivateEnemies(List<Gate> gates)
         {
             if (_isGameOver) return;
 
-            //возможно передавать в гейм менеджер для отрисовки 
             _wave++;
+            WaveStarted?.Invoke(_wave);
+            ActivatePopUp();
 
             foreach (Enemy enemy in _pool.Enemies)
             {
                 Transform randomGate = gates[UnityEngine.Random.Range(0, gates.Count)].transform;
                 enemy.InitGates(randomGate);
                 enemy.UpdatePosition();
-                enemy.IncreaseSpeed(wave);
+                enemy.IncreaseSpeed(_wave);
                 enemy.gameObject.SetActive(true);
             }
         }
@@ -88,7 +95,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
         {
             SpawnSkull(enemy);
 
-            if (!_pool.HasActiveEnemies()) ActivateEnemies(_gates, _wave);
+            if (!_pool.HasActiveEnemies()) ActivateEnemies(_gates);
         }
 
         private void SpawnSkull(Enemy enemy)
@@ -108,7 +115,44 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
         private void OnEnemyEscaped()
         {
             EnemyEscaped?.Invoke();
-            if (!_pool.HasActiveEnemies()) ActivateEnemies(_gates, _wave);
+            if (!_pool.HasActiveEnemies()) ActivateEnemies(_gates);
+        }
+
+        private void ActivatePopUp()
+        {
+            if (_bonusPlatform.childCount <= _pool.CountActivePopUps()) return;
+
+            var newPopUp = _pool.GetInactivePopUp();
+
+            if (newPopUp == null) return;
+
+            var spawnPos = ChooseSpawnPose();
+
+            if (spawnPos == null) return;
+
+            newPopUp.transform.position = spawnPos.position;
+            newPopUp.gameObject.SetActive(true);
+        }
+
+        private Transform ChooseSpawnPose()
+        {
+            foreach (Transform child in _bonusPlatform.transform)
+            {
+                bool isOccupied = false;
+
+                foreach (var popUp in _pool.PopUps)
+                {
+                    if (popUp.gameObject.activeSelf && popUp.transform.position == child.position)
+                    {
+                        isOccupied = true;
+                        break;
+                    }
+                }
+
+                if (!isOccupied) return child;
+            }
+
+            return null;
         }
     }
 }

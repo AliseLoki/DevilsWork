@@ -1,6 +1,7 @@
-﻿using UnityEngine;
+﻿using Assets.MyLearnProject.Scripts.PlayerScripts;
+using UnityEngine;
 
-namespace Assets.MyLearnProject.Scripts
+namespace Assets.MyLearnProject.Scripts.PopUps
 {
     public abstract class PopUp : MonoBehaviour
     {
@@ -10,9 +11,12 @@ namespace Assets.MyLearnProject.Scripts
         public AudioClip PickUpSound => _pickUpSound;
         public float Volume => _volume;
 
-        public virtual void Use()
+        public void Use(Player player)
         {
+            ApplyEffect(player);
             gameObject.SetActive(false);
         }
+
+        protected abstract void ApplyEffect(Player player);
     }
 }

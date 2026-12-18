@@ -14,5 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.Configs
   _enemy: {fileID: 8583365831819785706, guid: 3e17f373d47719d4d89bde7511ef2632, type: 3}
   _skull: {fileID: 2960188007128464349, guid: 413e42ed410182d41a693f4442520adf, type: 3}
+  _popUps:
+  - {fileID: 5369161350437161256, guid: 32a6bafea2ec8c74e8455ea224befb6c, type: 3}
+  - {fileID: 3532428235709287577, guid: b36f79df0365a964b921e62c0def9634, type: 3}
   _enemiesAmount: 5
   _skullsAmount: 5
