@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using Assets.MyLearnProject.Scripts.Enemies;
+using Assets.MyLearnProject.Scripts.PopUps;
+using System.Collections.Generic;
 
 namespace Assets.MyLearnProject.Scripts.Infrastructure
 {
@@ -7,9 +8,12 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
     {
         private readonly List<Enemy> _enemies = new();
         private readonly List<Skull> _skulls = new();
+        private readonly List<PopUp> _popUps = new();
 
-        public List<Enemy> Enemies => _enemies;
-        public List<Skull> Skulls => _skulls;
+
+        public IReadOnlyList<Enemy> Enemies => _enemies;
+        // public List<Skull> Skulls => _skulls;
+        public IReadOnlyList<PopUp> PopUps => _popUps;
 
         public void AddEnemies(List<Enemy> enemies)
         {
@@ -47,6 +51,36 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
                 }
             }
 
+            return null;
+        }
+
+        public void AddPopUps(List<PopUp> popUps)
+        {
+            _popUps.AddRange(popUps);
+        }
+
+        public int CountActivePopUps()
+        {
+            int activePopUps = 0;
+            foreach (var item in _popUps)
+            {
+                if (item.gameObject.activeSelf)
+                {
+                    activePopUps++;
+                }
+            }
+            return activePopUps;
+        }
+
+        public PopUp GetInactivePopUp()
+        {
+            foreach (PopUp item in _popUps)
+            {
+                if (!item.gameObject.activeSelf)
+                {
+                    return item;
+                }
+            }
             return null;
         }
     }

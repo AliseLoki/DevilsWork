@@ -1,17 +1,20 @@
-﻿using TMPro;
+﻿using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace Assets.MyLearnProject.Scripts
+namespace Assets.MyLearnProject.Scripts.UI
 {
-    public class UI : MonoBehaviour
+    public class GameUI : MonoBehaviour
     {
         private const string SkullsText = "Skulls: ";
         private const string HeartsText = "Hearts: ";
+        private const string WaveText = "Wave: ";
 
         [SerializeField] private TMP_Text _skullTMP;
         [SerializeField] private TMP_Text _heartTMP;
+        [SerializeField] private TMP_Text _waveTMP;
         [SerializeField] private TMP_Text _gameOverText;
         [SerializeField] private Button _restartButton;
 
@@ -43,6 +46,11 @@ namespace Assets.MyLearnProject.Scripts
         {
             //change later
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        public void UpdateWaveTMP(int value)
+        {
+            _waveTMP.text = WaveText + value;
         }
     }
 }

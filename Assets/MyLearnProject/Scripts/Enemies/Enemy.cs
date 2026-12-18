@@ -2,7 +2,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace Assets.MyLearnProject.Scripts
+namespace Assets.MyLearnProject.Scripts.Enemies
 {
     public class Enemy : MonoBehaviour
     {
@@ -14,6 +14,9 @@ namespace Assets.MyLearnProject.Scripts
         [SerializeField] private int _heightChangeValue = 5;
         [SerializeField] private int _moveUpCount = 10;
         [SerializeField] private float _enemySpeed = 2f;
+        [SerializeField] private float _baseEnemySpeed = 2f;
+        [SerializeField] private float _speedModifier = 0.3f;
+
         [SerializeField] private float _height = 0.5f;
         [SerializeField] private float _minDistance = 0.1f;
         [SerializeField] private float _stickingOutDuration = 0.5f;
@@ -56,7 +59,7 @@ namespace Assets.MyLearnProject.Scripts
             _startTransform = spawnPos;
         }
 
-        public void InitGates( Transform gate)
+        public void InitGates(Transform gate)
         {
             _gatesTransform = gate;
         }
@@ -68,7 +71,7 @@ namespace Assets.MyLearnProject.Scripts
 
         public void IncreaseSpeed(int wave)
         {
-            _enemySpeed *= wave;
+            _enemySpeed = _baseEnemySpeed + _speedModifier * (wave - 1);
         }
 
         public void Init(Transform gates, float waveNumber, AudioSystem audioSystem)

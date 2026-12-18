@@ -1,9 +1,11 @@
-﻿using System;
+﻿using Assets.MyLearnProject.Scripts.Enemies;
+using Assets.MyLearnProject.Scripts.PopUps;
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Assets.MyLearnProject.Scripts
+namespace Assets.MyLearnProject.Scripts.PlayerScripts
 {
     public class Player : MonoBehaviour
     {
@@ -107,23 +109,25 @@ namespace Assets.MyLearnProject.Scripts
             }
         }
 
+        public void StartSpeedUp()
+        {
+            _speedUpRoutine ??= StartCoroutine(SpeedUpRoutine());
+        }
+
+        public void PickUpSkull()
+        {
+            SkullIsPicked?.Invoke();
+        }
+
+        public void PickUpHeart()
+        {
+            HeartIsPicked?.Invoke();
+        }
+
         private void PickUpPopUp(PopUp popUp)
         {
-            popUp.Use();
             _audioSystem.PlaySoundEffect(popUp.PickUpSound, popUp.Volume);
-
-            switch (popUp)
-            {
-                case Heart:
-                    HeartIsPicked?.Invoke();
-                    break;
-                case Skull:
-                    SkullIsPicked?.Invoke();
-                    break;
-                case SpeedUp:
-                    _speedUpRoutine ??= StartCoroutine(SpeedUpRoutine());
-                    break;
-            }
+            popUp.Use(this);
         }
 
         private void Attack(Enemy enemy)

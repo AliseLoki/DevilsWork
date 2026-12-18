@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using Assets.MyLearnProject.Scripts.Enemies;
+using Assets.MyLearnProject.Scripts.PopUps;
+using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.MyLearnProject.Scripts
+namespace Assets.MyLearnProject.Scripts.Data
 {
     [CreateAssetMenu()]
     public class PrefabsCatalog : ScriptableObject
@@ -9,7 +11,7 @@ namespace Assets.MyLearnProject.Scripts
         [Header("Prefabs")]
         [SerializeField] private Enemy _enemy;
         [SerializeField] private Skull _skull;
-        //[SerializeField] private PopUp _popUp;
+        [SerializeField] private List<PopUp> _popUps;
 
 
 
@@ -21,7 +23,7 @@ namespace Assets.MyLearnProject.Scripts
 
         public Enemy Enemy => _enemy;
         public Skull Skull => _skull;
-       // public PopUp PopUp => _popUp;
+        public List<PopUp> PopUps => _popUps;
 
         public int EnemiesAmount => _enemiesAmount;
         public int SkullsAmount => _skullsAmount;

@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using Assets.MyLearnProject.Scripts.Enemies;
+using Assets.MyLearnProject.Scripts.PopUps;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.MyLearnProject.Scripts.Infrastructure
@@ -41,6 +43,35 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
         public Skull CreateNewSkull(Skull skullPrefab)
         {
             return Object.Instantiate(skullPrefab);
+        }
+
+        public List<PopUp> CreatePopUps(List<PopUp> popUpsPrefabs, Transform bonusPlatform)
+        {
+            List<PopUp> popups = new();
+        //по хорошему нужно сделать метод, который в лист префабов добавляет их
+            if (popUpsPrefabs.Count == 0) return popups;
+
+            while (popups.Count < bonusPlatform.childCount)
+            {
+                foreach (var prefab in popUpsPrefabs)
+                {
+                    CreatePopUp(popups, prefab);
+
+                    if (popups.Count == bonusPlatform.childCount)
+                    {
+                        return popups;
+                    }
+                }
+            }
+
+            return popups;
+        }
+
+        private  void CreatePopUp(List<PopUp> popups, PopUp prefab)
+        {
+            prefab.gameObject.SetActive(false);
+            PopUp newPopUp = Object.Instantiate(prefab);
+            popups.Add(newPopUp);
         }
     }
 }
