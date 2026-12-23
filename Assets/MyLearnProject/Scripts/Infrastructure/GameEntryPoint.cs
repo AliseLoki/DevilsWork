@@ -1,14 +1,19 @@
-﻿using System;
+﻿using Assets.MyLearnProject.Scripts.DataPersistance;
+using Assets.MyLearnProject.Scripts.DI;
+using System;
 using System.Collections.Generic;
 using System.Text;
+using UnityEngine;
 
 namespace Assets.MyLearnProject.Scripts.Infrastructure
 {
     public class GameEntryPoint : SceneEntryPoint
     {
-        public override void Init(GameSession gameSession)
+        [SerializeField] private GameManager _gameManager;
+
+        public override void Init(DIContainer di)
         {
-            
+            _gameManager.Init(di.Resolve<GameSession>(), di.Resolve<SaveService>());
         }
     }
 }

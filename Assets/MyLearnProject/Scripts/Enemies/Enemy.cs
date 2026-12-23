@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Assets.MyLearnProject.Scripts.Data.Enums;
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -149,6 +150,11 @@ namespace Assets.MyLearnProject.Scripts.Enemies
         private void MoveUpDown(float height)
         {
             transform.position = new(transform.position.x, transform.position.y + height, transform.position.z);
+        }
+
+        public void SetDifficulty(Difficulty value)
+        {
+           _speedModifier *= (int)value;
         }
     }
 }

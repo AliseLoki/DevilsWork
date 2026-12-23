@@ -7121,6 +7121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efc602c9d9bd20f4daaffdbe41f9d8c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.Infrastructure.GameEntryPoint
+  _gameManager: {fileID: 868107622}
 --- !u!4 &1338237413
 Transform:
   m_ObjectHideFlags: 0

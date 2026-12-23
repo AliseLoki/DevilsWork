@@ -13,6 +13,11 @@ namespace Assets.MyLearnProject.Scripts.UI
         [SerializeField] private MenuAudio _audio;
         [SerializeField,Range(0f, 1f)] private float _animationOffset;
 
+        private void Awake()
+        {
+            _animator.SetFloat(IdleOffsetHash,_animationOffset);
+        }
+
         public void OnPointerEnter(PointerEventData eventData)
         {
             _animator.SetBool(IsHighlitedHash, true);
@@ -23,11 +28,6 @@ namespace Assets.MyLearnProject.Scripts.UI
         {
             _animator.SetBool(IsHighlitedHash, false);
             _audio.StopSounds();
-        }
-
-        private void Awake()
-        {
-            _animator.SetFloat(IdleOffsetHash,_animationOffset);
         }
     }
 }

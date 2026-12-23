@@ -1,4 +1,5 @@
 ﻿using Assets.MyLearnProject.Scripts.Data;
+using Assets.MyLearnProject.Scripts.Data.Enums;
 using Assets.MyLearnProject.Scripts.Enemies;
 using Assets.MyLearnProject.Scripts.PopUps;
 using System;
@@ -22,6 +23,9 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
         private int _wave = 0;
         private bool _isGameOver = false;
 
+       
+        public Difficulty Difficulty ;
+
         public event Action EnemyEscaped;
         public event Action<int> WaveStarted;
 
@@ -38,11 +42,18 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
             _audio = audio;
         }
 
-        public void StartGame()
+        public void StartGame(int startWave)
         {
+            _wave = startWave-1;
+
             _pool.AddEnemies(_fabrica.CreateEnemies(_audio, _cauldrons, _catalog.Enemy));
             _pool.AddSkulls(_fabrica.CreateSkulls(_catalog.Skull, _catalog.SkullsAmount));
             _pool.AddPopUps(_fabrica.CreatePopUps(_catalog.PopUps, _bonusPlatform));
+
+            foreach (var enemy in _pool.Enemies)
+            {
+                enemy.SetDifficulty(Difficulty);
+            }
 
             SubscribeToEnemiesEvents();
             ActivateEnemies(_gates);
@@ -66,6 +77,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
                 Transform randomGate = gates[UnityEngine.Random.Range(0, gates.Count)].transform;
                 enemy.InitGates(randomGate);
                 enemy.UpdatePosition();
+
                 enemy.IncreaseSpeed(_wave);
                 enemy.gameObject.SetActive(true);
             }

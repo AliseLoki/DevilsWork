@@ -17,9 +17,9 @@ namespace Assets.MyLearnProject.Scripts.UI
             MoveCursor();
         }
 
-        public void StopMoving()
+        public void CanMove(bool canMove)
         {
-            _canMove = false;
+            _canMove = canMove;
         }
 
         private void MoveCursor()

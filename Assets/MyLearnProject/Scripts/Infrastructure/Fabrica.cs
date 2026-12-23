@@ -23,7 +23,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
         private void CreateNewEnemy(AudioSystem audio, Enemy enemyPrefab, List<Enemy> enemies, Transform point)
         {
             var newEnemy = Object.Instantiate(enemyPrefab);
-            newEnemy.InitPrefab(audio, point);
+            newEnemy.InitPrefab(audio, point);        
             enemies.Add(newEnemy);
         }
 
