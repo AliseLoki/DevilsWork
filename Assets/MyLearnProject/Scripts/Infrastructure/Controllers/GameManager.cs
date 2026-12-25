@@ -1,10 +1,11 @@
 ﻿using Assets.MyLearnProject.Scripts.Data;
 using Assets.MyLearnProject.Scripts.DataPersistence;
+using Assets.MyLearnProject.Scripts.Infrastructure.Spawning;
 using Assets.MyLearnProject.Scripts.PlayerScripts;
 using Assets.MyLearnProject.Scripts.UI;
 using UnityEngine;
 
-namespace Assets.MyLearnProject.Scripts.Infrastructure
+namespace Assets.MyLearnProject.Scripts.Infrastructure.Controllers
 {
     public class GameManager
     {

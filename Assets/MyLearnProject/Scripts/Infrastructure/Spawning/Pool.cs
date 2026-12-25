@@ -2,7 +2,7 @@
 using Assets.MyLearnProject.Scripts.PopUps;
 using System.Collections.Generic;
 
-namespace Assets.MyLearnProject.Scripts.Infrastructure
+namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 {
     public class Pool
     {

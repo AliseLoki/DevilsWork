@@ -1,12 +1,13 @@
 ﻿using Assets.MyLearnProject.Scripts.Data.Enums;
 using Assets.MyLearnProject.Scripts.DataPersistence;
+using Assets.MyLearnProject.Scripts.Infrastructure.Audio;
 using Assets.MyLearnProject.Scripts.UI;
 using System;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Assets.MyLearnProject.Scripts.Infrastructure
+namespace Assets.MyLearnProject.Scripts.Infrastructure.Controllers
 {
     public class MenuController
     {

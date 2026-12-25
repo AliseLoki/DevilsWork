@@ -2,7 +2,7 @@
 using Assets.MyLearnProject.Scripts.DataPersistence;
 using System;
 
-namespace Assets.MyLearnProject.Scripts.Infrastructure
+namespace Assets.MyLearnProject.Scripts.Infrastructure.Controllers
 {
     public class GameSession
     {

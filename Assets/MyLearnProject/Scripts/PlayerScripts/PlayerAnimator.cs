@@ -14,15 +14,11 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
             _animator = animator;
         }
 
-        public void SetFlySpeed(float multiplier)
-        {
+        public void SetFlySpeed(float multiplier) => 
             _animator.SetFloat(FlySpeedHash, multiplier);
-        }
 
-        public void SetWalkAnimation(bool isTrue)
-        {
-            _animator.SetBool(IsWalkingHash, isTrue);
-        }
+        public void SetWalkAnimation(bool isWalking) => 
+            _animator.SetBool(IsWalkingHash, isWalking);
 
         public void SetAttackAnimation()
         {

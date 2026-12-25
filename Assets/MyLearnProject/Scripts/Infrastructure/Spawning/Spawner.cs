@@ -2,12 +2,13 @@
 using Assets.MyLearnProject.Scripts.Data.Enums;
 using Assets.MyLearnProject.Scripts.Enemies;
 using Assets.MyLearnProject.Scripts.Environment;
+using Assets.MyLearnProject.Scripts.Infrastructure.Audio;
 using Assets.MyLearnProject.Scripts.PopUps;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.MyLearnProject.Scripts.Infrastructure
+namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 {
     public class Spawner : MonoBehaviour
     {

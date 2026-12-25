@@ -1,9 +1,10 @@
 ﻿using Assets.MyLearnProject.Scripts.Enemies;
+using Assets.MyLearnProject.Scripts.Infrastructure.Audio;
 using Assets.MyLearnProject.Scripts.PopUps;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.MyLearnProject.Scripts.Infrastructure
+namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 {
     public class Factory
     {
