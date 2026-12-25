@@ -1,6 +1,7 @@
 ﻿using Assets.MyLearnProject.Scripts.Enemies;
 using Assets.MyLearnProject.Scripts.PopUps;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 {
@@ -33,19 +34,6 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
         public void AddSkull(Skull skull) =>
             _skulls.Add(skull);
 
-        public Skull GetInactiveSkull()
-        {
-            foreach (var skull in _skulls)
-            {
-                if (!skull.gameObject.activeSelf)
-                {
-                    return skull;
-                }
-            }
-
-            return null;
-        }
-
         public void AddPopUps(List<PopUp> popUps) =>
             _popUps.AddRange(popUps);
 
@@ -62,9 +50,13 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
             return activePopUps;
         }
 
-        public PopUp GetInactivePopUp()
+        public Skull GetInactiveSkull() => GetInactive(_skulls);
+
+        public PopUp GetInactivePopUp() => GetInactive(_popUps);
+
+        private T GetInactive<T>(List<T> items) where T : MonoBehaviour
         {
-            foreach (PopUp item in _popUps)
+            foreach (T item in items)
             {
                 if (!item.gameObject.activeSelf)
                 {

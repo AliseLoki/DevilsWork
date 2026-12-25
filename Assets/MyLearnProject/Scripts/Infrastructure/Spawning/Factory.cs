@@ -15,7 +15,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 
             foreach (Transform point in positions)
             {
-                CreateNewEnemy(audio, enemyPrefab, enemies, point);
+                enemies.Add(CreateNewEnemy(audio, enemyPrefab, point));
             }
 
             return enemies;
@@ -43,34 +43,26 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 
             if (popUpsPrefabs.Count == 0) return popups;
 
-            while (popups.Count < bonusPlatform.childCount)
+            for (int i = 0; i < bonusPlatform.childCount; i++)
             {
-                foreach (var prefab in popUpsPrefabs)
-                {
-                    CreatePopUp(popups, prefab);
-
-                    if (popups.Count == bonusPlatform.childCount)
-                    {
-                        return popups;
-                    }
-                }
+                int index = i % popUpsPrefabs.Count;
+                popups.Add(CreatePopUp(popUpsPrefabs[index]));
             }
 
             return popups;
         }
 
-        private void CreateNewEnemy(AudioSystem audio, Enemy enemyPrefab, List<Enemy> enemies, Transform point)
+        private Enemy CreateNewEnemy(AudioSystem audio, Enemy enemyPrefab, Transform point)
         {
             var newEnemy = Object.Instantiate(enemyPrefab);
             newEnemy.InitPrefab(audio, point);
-            enemies.Add(newEnemy);
+            return newEnemy;
         }
 
-        private void CreatePopUp(List<PopUp> popups, PopUp prefab)
+        private PopUp CreatePopUp(PopUp prefab)
         {
             prefab.gameObject.SetActive(false);
-            PopUp newPopUp = Object.Instantiate(prefab);
-            popups.Add(newPopUp);
+            return Object.Instantiate(prefab);
         }
     }
 }

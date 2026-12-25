@@ -28,7 +28,6 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Controllers
 
         public void Init(GameSession gameSession)
         {
-            _spawner.Difficulty = gameSession.Difficulty;
             int startWave = 1;
 
             if (gameSession.SaveData != null)
@@ -43,7 +42,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Controllers
                 _playerData.Score = 0;
             }
 
-            StartGame(startWave);
+            StartGame(startWave, gameSession);
         }
 
         public void UnsubscribeFromEvents()
@@ -57,12 +56,12 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Controllers
             _spawner.WaveStarted -= OnWaveStarted;
         }
 
-        private void StartGame(int startWave)
+        private void StartGame(int startWave, GameSession gameSession)
         {
             Time.timeScale = 1;
 
             _gameUI.StartGame(_playerData.Score, _playerData.Heart);
-            _spawner.StartGame(startWave);
+            _spawner.StartGame(startWave, gameSession.Difficulty);
         }
 
         private void SubscribeToEvents()

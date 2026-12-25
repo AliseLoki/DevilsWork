@@ -17,7 +17,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
         [SerializeField] private List<Transform> _cauldrons;
         [SerializeField] private Transform _bonusPlatform;
 
-        private Factory _fabrica;
+        private Factory _factory;
         private Pool _pool;
         private PrefabsCatalog _catalog;
         private AudioSystem _audio;
@@ -25,7 +25,9 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
         private int _wave = 0;
         private bool _isGameOver = false;
 
-        public Difficulty Difficulty ;
+        private Difficulty _difficulty;
+
+        public Difficulty Difficulty => _difficulty;
 
         public event Action EnemyEscaped;
         public event Action<int> WaveStarted;
@@ -35,34 +37,32 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
             UnsubscribeFromEnemiesEvents();
         }
 
-        public void Init(Pool pool, Factory fabrica, PrefabsCatalog catalog, AudioSystem audio)
+        public void Init(Pool pool, Factory factory, PrefabsCatalog catalog, AudioSystem audio)
         {
             _pool = pool;
-            _fabrica = fabrica;
+            _factory = factory;
             _catalog = catalog;
             _audio = audio;
         }
 
-        public void StartGame(int startWave)
+        public void StartGame(int startWave, Difficulty difficulty)
         {
-            _wave = startWave-1;
-
-            _pool.AddEnemies(_fabrica.CreateEnemies(_audio, _cauldrons, _catalog.Enemy));
-            _pool.AddSkulls(_fabrica.CreateSkulls(_catalog.Skull, _catalog.SkullsAmount));
-            _pool.AddPopUps(_fabrica.CreatePopUps(_catalog.PopUps, _bonusPlatform));
-
-            foreach (var enemy in _pool.Enemies)
-            {
-                enemy.SetDifficulty(Difficulty);
-            }
-
+            _difficulty = difficulty;
+            _wave = startWave - 1;
+            InitializePool();
+            SetDifficultyForAllEnemies();
             SubscribeToEnemiesEvents();
             ActivateEnemies(_gates);
         }
 
-        public void StopGame()
+        public void StopGame() => _isGameOver = true;
+
+        private void SetDifficultyForAllEnemies()
         {
-            _isGameOver = true;
+            foreach (var enemy in _pool.Enemies)
+            {
+                enemy.SetDifficulty(Difficulty);
+            }
         }
 
         private void ActivateEnemies(List<Gate> gates)
@@ -78,7 +78,6 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
                 Transform randomGate = gates[UnityEngine.Random.Range(0, gates.Count)].transform;
                 enemy.InitGates(randomGate);
                 enemy.UpdatePosition();
-
                 enemy.IncreaseSpeed(_wave);
                 enemy.gameObject.SetActive(true);
             }
@@ -106,6 +105,8 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 
         private void OnEnemyKilled(Enemy enemy)
         {
+            if (_isGameOver) return;
+
             SpawnSkull(enemy);
 
             if (!_pool.HasActiveEnemies()) ActivateEnemies(_gates);
@@ -117,7 +118,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 
             if (newSkull == null)
             {
-                newSkull = _fabrica.CreateNewSkull(_catalog.Skull);
+                newSkull = _factory.CreateNewSkull(_catalog.Skull);
                 _pool.AddSkull(newSkull);
             }
 
@@ -127,6 +128,8 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 
         private void OnEnemyEscaped()
         {
+            if (_isGameOver) return;
+
             EnemyEscaped?.Invoke();
             if (!_pool.HasActiveEnemies()) ActivateEnemies(_gates);
         }
@@ -166,6 +169,13 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
             }
 
             return null;
+        }
+
+        private void InitializePool()
+        {
+            _pool.AddEnemies(_factory.CreateEnemies(_audio, _cauldrons, _catalog.Enemy));
+            _pool.AddSkulls(_factory.CreateSkulls(_catalog.Skull, _catalog.SkullsAmount));
+            _pool.AddPopUps(_factory.CreatePopUps(_catalog.PopUps, _bonusPlatform));
         }
     }
 }
