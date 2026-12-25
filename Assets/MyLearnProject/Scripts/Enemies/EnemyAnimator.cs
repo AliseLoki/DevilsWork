@@ -11,27 +11,18 @@ namespace Assets.MyLearnProject.Scripts.Enemies
         private static readonly int IsDyingHash = Animator.StringToHash("IsDying");
         private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
 
-        private Animator _animator;
+        private readonly Animator _animator;
 
         public EnemyAnimator(Animator animator)
         {
             _animator = animator;
         }
 
-        public void SetMoveSpeed(float moveSpeed)
-        {
-            _animator.SetFloat(MoveSpeedHash, moveSpeed);
-        }
+        public void SetMoveSpeed(float moveSpeed) => _animator.SetFloat(MoveSpeedHash, moveSpeed);
 
-        public void SetAnimationSpeed(float animationSpeed)
-        {
-            _animator.SetFloat(AnimationSpeedHash, animationSpeed);
-        }
+        public void SetAnimationSpeed(float animationSpeed) => _animator.SetFloat(AnimationSpeedHash, animationSpeed);
 
-        public void SetJumpingAnimation()
-        {
-            _animator.SetTrigger(IsJumpingHash);
-        }
+        public void SetJumpingAnimation() => _animator.SetTrigger(IsJumpingHash);
 
         public void SetDyingAnimation()
         {
@@ -39,14 +30,8 @@ namespace Assets.MyLearnProject.Scripts.Enemies
             _animator.SetTrigger(IsDyingHash);
         }
 
-        public void SetWalkingAnimation()
-        {
-            _animator.SetBool(IsWalkingHash, true);
-        }
+        public void SetWalkingAnimation() => _animator.SetBool(IsWalkingHash, true);
 
-        public void SetEscapingAnimation()
-        {
-            _animator.SetTrigger(IsEscapingHash);
-        }
+        public void SetEscapingAnimation() => _animator.SetTrigger(IsEscapingHash);
     }
 }

@@ -54,33 +54,22 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
 
         private void OnTriggerEnter(Collider other)
         {
-            if (!isActiveAndEnabled) { return; }
+            if (!isActiveAndEnabled) return;
 
             if (other.TryGetComponent(out PopUp popUp))
-            {
                 PickUpPopUp(popUp);
-            }
 
             if (other.TryGetComponent(out Enemy enemy))
-            {
                 Attack(enemy);
-            }
         }
 
-        public void StartSpeedUp()
-        {
-            _speedUpRoutine ??= StartCoroutine(_playerMover.SpeedUpRoutine(() => _speedUpRoutine = null));
-        }
+        public void StartSpeedUp() =>
+            _speedUpRoutine ??= StartCoroutine(_playerMover.SpeedUpRoutine(() =>
+        _speedUpRoutine = null));
 
-        public void PickUpSkull()
-        {
-            SkullIsPicked?.Invoke();
-        }
+        public void PickUpSkull() => SkullIsPicked?.Invoke();
 
-        public void PickUpHeart()
-        {
-            HeartIsPicked?.Invoke();
-        }
+        public void PickUpHeart() => HeartIsPicked?.Invoke();
 
         private void PickUpPopUp(PopUp popUp)
         {
@@ -100,20 +89,16 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
             Invoke(nameof(ChangeAttackState), _attackClip.length);
         }
 
-        private void ChangeAttackState()
-        {
-            _isAttacking = false;
-        }
+        private void ChangeAttackState() => _isAttacking = false;
 
         private void ResetPlayer()
         {
-            _playerAnimator.SetFlySpeed(1);
             CancelInvoke();
             StopAllCoroutines();
+            _playerMover.ResetSpeedUp();
             _speedUpRoutine = null;
             ChangeAttackState();
             _playerAnimator.ResetAttackAnimation();
         }
     }
 }
-

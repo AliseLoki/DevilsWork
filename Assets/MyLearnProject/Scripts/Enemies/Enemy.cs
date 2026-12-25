@@ -32,7 +32,6 @@ namespace Assets.MyLearnProject.Scripts.Enemies
         private float _jumpDistance = 4;
         private float _jumpDuration = 2f;
 
-
         private EnemyAnimator _enemyAnimator;
         private Transform _gatesTransform;
         private AudioSystem _audioSystem;
@@ -124,7 +123,6 @@ namespace Assets.MyLearnProject.Scripts.Enemies
                 yield return new WaitForSeconds(duration);
             }
 
-            //StartCoroutine(EscapeRoutine());
             StartCoroutine(JumpRoutine());
         }
 
