@@ -2,7 +2,6 @@
 using Assets.MyLearnProject.Scripts.Infrastructure.Audio;
 using Assets.MyLearnProject.Scripts.PopUps;
 using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,18 +15,11 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
         [SerializeField] private AudioSystem _audioSystem;
         [SerializeField] private ParticleSystem _particleSystem;
 
-        [SerializeField] private float _baseSpeed = 5f;
-        [SerializeField] private float _turnSpeed = 30;
-        [SerializeField] private float _xBound = 24;
-        [SerializeField] private float _zBound = 10;
-        [SerializeField] private int _speedModifier = 2;
-        [SerializeField] private int _speedUpDuration = 5;
-
-        private float _moveSpeed;
         private bool _isAttacking;
 
         private Coroutine _speedUpRoutine;
         private PlayerAnimator _playerAnimator;
+        private PlayerMover _playerMover;
 
         public event Action SkullIsPicked;
         public event Action HeartIsPicked;
@@ -35,11 +27,11 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
         private void Awake()
         {
             _playerAnimator = new(_animator);
+            _playerMover = new(_playerAnimator, _particleSystem);
         }
 
         private void OnEnable()
         {
-            _moveSpeed = _baseSpeed;
             _moveAction.Enable();
         }
 
@@ -53,49 +45,12 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
         {
             if (!_isAttacking)
             {
-                MovePlayer();
+                _playerMover.MovePlayer(_moveAction.ReadValue<Vector2>(), transform);
             }
 
-            KeepPlayerInBounds(_xBound, _zBound);
+            _playerMover.KeepPlayerInBounds(transform);
         }
 
-        private IEnumerator SpeedUpRoutine()
-        {
-            _particleSystem.Play();
-            _moveSpeed = _baseSpeed * _speedModifier;
-            _playerAnimator.SetFlySpeed(_speedModifier);
-            yield return new WaitForSeconds(_speedUpDuration);
-            _moveSpeed = _baseSpeed;
-            _playerAnimator.SetFlySpeed(1);
-            _speedUpRoutine = null;
-            _particleSystem.Stop();
-        }
-
-        private void MovePlayer()
-        {
-            Vector2 inputVector = _moveAction.ReadValue<Vector2>().normalized;
-            Vector3 moveVector = new(inputVector.x, 0, inputVector.y);
-
-            if (moveVector != Vector3.zero)
-            {
-                _playerAnimator.SetWalkAnimation(true);
-                Quaternion targetRotation = Quaternion.LookRotation(moveVector);
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _turnSpeed * Time.deltaTime);
-
-                transform.Translate(_moveSpeed * Time.deltaTime * moveVector, Space.World);
-            }
-            else
-            {
-                _playerAnimator.SetWalkAnimation(false);
-            }
-        }
-
-        private void KeepPlayerInBounds(float xBound, float zBound)
-        {
-            transform.position = new(Mathf.Clamp(transform.position.x, -xBound, xBound),
-                transform.position.y,
-                Mathf.Clamp(transform.position.z, -zBound, zBound));
-        }
 
         private void OnTriggerEnter(Collider other)
         {
@@ -114,7 +69,7 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
 
         public void StartSpeedUp()
         {
-            _speedUpRoutine ??= StartCoroutine(SpeedUpRoutine());
+            _speedUpRoutine ??= StartCoroutine(_playerMover.SpeedUpRoutine(() => _speedUpRoutine = null));
         }
 
         public void PickUpSkull()
@@ -139,21 +94,10 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
 
             _audioSystem.PlayAttackEffect();
             _isAttacking = true;
-            TurnTo(enemy.transform);
+            _playerMover.TurnTo(enemy.transform, transform);
             _playerAnimator.SetAttackAnimation();
             enemy.Die();
             Invoke(nameof(ChangeAttackState), _attackClip.length);
-        }
-
-        private void TurnTo(Transform target)
-        {
-            Vector3 lookDirection = target.position - transform.position;
-            lookDirection.y = 0;
-
-            if (lookDirection != Vector3.zero)
-            {
-                transform.rotation = Quaternion.LookRotation(lookDirection);
-            }
         }
 
         private void ChangeAttackState()
