@@ -1,6 +1,6 @@
-﻿using TMPro;
+﻿using System;
+using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Assets.MyLearnProject.Scripts.UI
@@ -17,39 +17,27 @@ namespace Assets.MyLearnProject.Scripts.UI
         [SerializeField] private TMP_Text _gameOverText;
         [SerializeField] private Button _restartButton;
 
+        public event Action RestartGame;
+
         public void StartGame(int skulls, int hearts)
         {
-            _gameOverText.gameObject.SetActive(false);
-            _restartButton.gameObject.SetActive(false);
-            UpdateHeartTMP(hearts);
-            UpdateSkullsTMP(skulls);
+            _restartButton.onClick.AddListener(() => RestartGame?.Invoke());
+
+            ShowGameOverScreen(false);
+            UpdateHearts(hearts);
+            UpdateSkulls(skulls);
         }
 
-        public void UpdateSkullsTMP(int value)
-        {
-            _skullTMP.text = SkullsText + value;
-        }
+        public void UpdateSkulls(int value) => _skullTMP.text = SkullsText + value;
 
-        public void UpdateHeartTMP(int value)
-        {
-            _heartTMP.text = HeartsText + value;
-        }
+        public void UpdateHearts(int value) => _heartTMP.text = HeartsText + value;
 
-        public void ShowGameOverScreen()
-        {
-            _gameOverText.gameObject.SetActive(true);
-            _restartButton.gameObject.SetActive(true);
-        }
+        public void UpdateWave(int value) => _waveTMP.text = WaveText + value;
 
-        public void RestartGame()
+        public void ShowGameOverScreen(bool isActive)
         {
-            //change later
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        }
-
-        public void UpdateWaveTMP(int value)
-        {
-            _waveTMP.text = WaveText + value;
+            _gameOverText.gameObject.SetActive(isActive);
+            _restartButton.gameObject.SetActive(isActive);
         }
     }
 }

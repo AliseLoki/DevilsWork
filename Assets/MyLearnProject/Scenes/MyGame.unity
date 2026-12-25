@@ -3063,19 +3063,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 477297653}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2144249268}
-        m_TargetAssemblyTypeName: Assets.MyLearnProject.Scripts.UI, Assembly-CSharp
-        m_MethodName: RestartGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &477297653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7678,7 +7666,6 @@ MonoBehaviour:
   - {fileID: 2050584473}
   - {fileID: 5734118640182404279}
   _bonusPlatform: {fileID: 7576144783843587070}
-  Difficulty: 0
 --- !u!1 &2020641076
 GameObject:
   m_ObjectHideFlags: 0

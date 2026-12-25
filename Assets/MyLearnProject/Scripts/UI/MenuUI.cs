@@ -26,9 +26,9 @@ namespace Assets.MyLearnProject.Scripts.UI
 
         private void Awake()
         {
-            _easy.onClick.AddListener(() => SetDifficulty(Difficulty.Easy));
-            _medium.onClick.AddListener(() => SetDifficulty(Difficulty.Medium));
-            _hard.onClick.AddListener(() => SetDifficulty(Difficulty.Hard));
+            _easy.onClick.AddListener(() => SetDifficulty(Difficulty.Easy, _easy));
+            _medium.onClick.AddListener(() => SetDifficulty(Difficulty.Medium, _medium));
+            _hard.onClick.AddListener(() => SetDifficulty(Difficulty.Hard, _hard));
             _new.onClick.AddListener(() => NewGameStarted?.Invoke());
             _continue.onClick.AddListener(() => GameContinued?.Invoke());
 
@@ -48,8 +48,9 @@ namespace Assets.MyLearnProject.Scripts.UI
         public void SetNewLoadInteractable(bool isInteractable) =>
             _newLoad.interactable = isInteractable;
 
-        private void SetDifficulty(Difficulty difficulty)
+        private void SetDifficulty(Difficulty difficulty, Button button)
         {
+            button.gameObject.SetActive(false);
             _cursor.CanMove(false);
             _menuPanel.interactable = false;
             DifficultySelected?.Invoke(difficulty);

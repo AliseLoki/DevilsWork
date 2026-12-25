@@ -28,8 +28,8 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.EntryPoint
 
             _spawner.Init(pool, factory, _catalog, _audio);
 
-            _gameManager = new(_playerData, _player, _spawner, _ui, di.Resolve<SaveService>());
-            _gameManager.Init(di.Resolve<GameSession>());
+            _gameManager = new(_playerData, _player, _spawner, _ui, di.Resolve<SaveService>(), di.Resolve<GameSession>());
+            _gameManager.Init();
         }
 
         private void OnDestroy() => 
