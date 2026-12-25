@@ -1,4 +1,5 @@
 ﻿using Assets.MyLearnProject.Scripts.Data.Enums;
+using Assets.MyLearnProject.Scripts.Environment;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -26,6 +27,11 @@ namespace Assets.MyLearnProject.Scripts.Enemies
         [SerializeField] private int _maxEscapeDelay = 5;
         [SerializeField] private int _minEscapeDelay = 0;
 
+        private float _jumpHeight = 6;
+        private float _jumpDistance = 4;
+        private float _jumpDuration = 2f;
+
+
         private EnemyAnimator _enemyAnimator;
         private Transform _gatesTransform;
         private AudioSystem _audioSystem;
@@ -42,6 +48,8 @@ namespace Assets.MyLearnProject.Scripts.Enemies
 
         private void OnEnable()
         {
+            _enemyAnimator.SetMoveSpeed(_enemySpeed);
+            _enemyAnimator.SetAnimationSpeed(_enemySpeed / Mathf.Clamp(_enemySpeed, 2f, 4f));
             _isDying = false;
             _collider.enabled = true;
             int pause = UnityEngine.Random.Range(_minEscapeDelay, _maxEscapeDelay);
@@ -115,6 +123,30 @@ namespace Assets.MyLearnProject.Scripts.Enemies
                 yield return new WaitForSeconds(duration);
             }
 
+            //StartCoroutine(EscapeRoutine());
+            StartCoroutine(JumpRoutine());
+        }
+
+        private IEnumerator JumpRoutine()
+        {
+            _enemyAnimator.SetJumpingAnimation();
+            Vector3 startPos = transform.position;
+            Vector3 direction = (_gatesTransform.position - transform.position);
+            direction.y = 0;
+            direction.Normalize();
+            Vector3 endPos = startPos + direction * _jumpDistance;
+            float elapsedTime = 0;
+
+            while (elapsedTime < _jumpDuration)
+            {
+                elapsedTime += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsedTime / _jumpDuration);
+                Vector3 pos = Vector3.Lerp(startPos, endPos, t);
+                pos.y += 4 * _jumpHeight * t * (1 - t);
+                transform.position = pos;
+                yield return null;
+            }
+
             StartCoroutine(EscapeRoutine());
         }
 
@@ -141,10 +173,10 @@ namespace Assets.MyLearnProject.Scripts.Enemies
                 yield return null;
             }
 
+          _gatesTransform.GetComponent<Gate>().EscapeSmoke.Play();
             _audioSystem.PlaySoundEffect(_escapeSound, _volume);
             gameObject.SetActive(false);
             EnemyEscaped?.Invoke();
-
         }
 
         private void MoveUpDown(float height)
@@ -154,7 +186,7 @@ namespace Assets.MyLearnProject.Scripts.Enemies
 
         public void SetDifficulty(Difficulty value)
         {
-           _speedModifier *= (int)value;
+            _speedModifier *= (int)value;
         }
     }
 }

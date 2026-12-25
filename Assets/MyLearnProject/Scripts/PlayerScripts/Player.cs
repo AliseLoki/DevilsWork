@@ -21,7 +21,7 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
         [SerializeField] private float _zBound = 10;
         [SerializeField] private int _speedModifier = 2;
         [SerializeField] private int _speedUpDuration = 5;
-      
+
         private float _moveSpeed;
         private bool _isAttacking;
 
@@ -62,8 +62,10 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
         {
             _particleSystem.Play();
             _moveSpeed = _baseSpeed * _speedModifier;
+            _playerAnimator.SetFlySpeed(_speedModifier);
             yield return new WaitForSeconds(_speedUpDuration);
             _moveSpeed = _baseSpeed;
+            _playerAnimator.SetFlySpeed(1);
             _speedUpRoutine = null;
             _particleSystem.Stop();
         }
@@ -160,6 +162,7 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
 
         private void ResetPlayer()
         {
+            _playerAnimator.SetFlySpeed(1);
             CancelInvoke();
             StopAllCoroutines();
             _speedUpRoutine = null;

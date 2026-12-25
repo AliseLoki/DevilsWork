@@ -1,6 +1,7 @@
 ﻿using Assets.MyLearnProject.Scripts.Data;
 using Assets.MyLearnProject.Scripts.Data.Enums;
 using Assets.MyLearnProject.Scripts.Enemies;
+using Assets.MyLearnProject.Scripts.Environment;
 using Assets.MyLearnProject.Scripts.PopUps;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
         [SerializeField] private List<Transform> _cauldrons;
         [SerializeField] private Transform _bonusPlatform;
 
-        private Fabrica _fabrica;
+        private Factory _fabrica;
         private Pool _pool;
         private PrefabsCatalog _catalog;
         private AudioSystem _audio;
@@ -23,7 +24,6 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
         private int _wave = 0;
         private bool _isGameOver = false;
 
-       
         public Difficulty Difficulty ;
 
         public event Action EnemyEscaped;
@@ -34,7 +34,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
             UnsubscribeFromEnemiesEvents();
         }
 
-        public void Init(Pool pool, Fabrica fabrica, PrefabsCatalog catalog, AudioSystem audio)
+        public void Init(Pool pool, Factory fabrica, PrefabsCatalog catalog, AudioSystem audio)
         {
             _pool = pool;
             _fabrica = fabrica;

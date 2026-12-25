@@ -10,15 +10,11 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
         private readonly List<Skull> _skulls = new();
         private readonly List<PopUp> _popUps = new();
 
-
         public IReadOnlyList<Enemy> Enemies => _enemies;
-        // public List<Skull> Skulls => _skulls;
         public IReadOnlyList<PopUp> PopUps => _popUps;
 
-        public void AddEnemies(List<Enemy> enemies)
-        {
+        public void AddEnemies(List<Enemy> enemies) =>
             _enemies.AddRange(enemies);
-        }
 
         public bool HasActiveEnemies()
         {
@@ -31,15 +27,11 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
             return false;
         }
 
-        public void AddSkulls(List<Skull> skulls)
-        {
+        public void AddSkulls(List<Skull> skulls) =>
             _skulls.AddRange(skulls);
-        }
 
-        public void AddSkull(Skull skull)
-        {
+        public void AddSkull(Skull skull) =>
             _skulls.Add(skull);
-        }
 
         public Skull GetInactiveSkull()
         {
@@ -54,10 +46,8 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
             return null;
         }
 
-        public void AddPopUps(List<PopUp> popUps)
-        {
+        public void AddPopUps(List<PopUp> popUps) =>
             _popUps.AddRange(popUps);
-        }
 
         public int CountActivePopUps()
         {

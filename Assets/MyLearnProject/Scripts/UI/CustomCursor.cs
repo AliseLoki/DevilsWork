@@ -17,14 +17,12 @@ namespace Assets.MyLearnProject.Scripts.UI
             MoveCursor();
         }
 
-        public void CanMove(bool canMove)
-        {
+        public void CanMove(bool canMove) =>
             _canMove = canMove;
-        }
 
         private void MoveCursor()
         {
-            if (_canMove)
+            if (_canMove && Mouse.current != null)
                 transform.position = Mouse.current.position.ReadValue();
         }
     }

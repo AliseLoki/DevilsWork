@@ -6,8 +6,6 @@ namespace Assets.MyLearnProject.Scripts.Data
     [Serializable]
     public class PlayerData
     {
-        //ENCAPSULLATION ->
-        // Heart and Score
         [SerializeField, Min(1)] private int _maxHeart = 13;
         private int _heart;
         private int _score;
@@ -19,9 +17,11 @@ namespace Assets.MyLearnProject.Scripts.Data
             get => _heart;
             set
             {
+                int previousHeart = _heart;
+
                 _heart = Mathf.Clamp(value, 0, _maxHeart);
 
-                if (_heart == 0)
+                if (previousHeart > 0 && _heart == 0)
                 {
                     HeartsFinished?.Invoke();
                 }

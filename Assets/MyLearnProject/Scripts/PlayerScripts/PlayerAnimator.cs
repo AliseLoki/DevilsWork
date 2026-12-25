@@ -4,6 +4,7 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
 {
     public class PlayerAnimator
     {
+        private static readonly int FlySpeedHash = Animator.StringToHash("FlySpeed");
         private static readonly int IsAttackingHash = Animator.StringToHash("IsAttacking");
         private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
         private readonly Animator _animator;
@@ -11,6 +12,11 @@ namespace Assets.MyLearnProject.Scripts.PlayerScripts
         public PlayerAnimator(Animator animator)
         {
             _animator = animator;
+        }
+
+        public void SetFlySpeed(float multiplier)
+        {
+            _animator.SetFloat(FlySpeedHash, multiplier);
         }
 
         public void SetWalkAnimation(bool isTrue)

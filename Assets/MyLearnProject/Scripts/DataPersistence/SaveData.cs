@@ -24,5 +24,11 @@ namespace Assets.MyLearnProject.Scripts.DataPersistence
             _skulls = skulls;
             _wave = wave;
         }
+
+        public bool IsValid() =>
+            Enum.IsDefined(typeof(Difficulty), _difficulty)
+            && _hearts > 0
+            && _skulls >= 0
+            && _wave >= 1;
     }
 }

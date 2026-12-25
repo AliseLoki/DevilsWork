@@ -8,6 +8,12 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
         [SerializeField] private AudioSource _audioSource;
         [SerializeField] private AudioClip _blowUpSound;
         [SerializeField] private AudioClip _pressSound;
+        [SerializeField] private AudioClip _newLoadSound;
+
+        public void PlayNewLoadSound()
+        {
+            _audioSource.PlayOneShot(_newLoadSound);
+        }
 
         public void PlayBlowUpSound()
         {

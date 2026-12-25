@@ -1,22 +1,11 @@
-﻿using Assets.MyLearnProject.Scripts.Enemies;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace Assets.MyLearnProject.Scripts
+namespace Assets.MyLearnProject.Scripts.Environment
 {
     public class Gate : MonoBehaviour
     {
         [SerializeField] private ParticleSystem _escapeSmoke;
 
-        private void OnTriggerEnter(Collider other)
-        {
-            if (other.gameObject.TryGetComponent(out Enemy enemy))
-            {
-                print("Work");
-                _escapeSmoke.Play();
-            }
-        }
+        public ParticleSystem EscapeSmoke => _escapeSmoke;
     }
 }

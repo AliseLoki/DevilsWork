@@ -1,53 +1,51 @@
 ﻿using Assets.MyLearnProject.Scripts.Data;
-using Assets.MyLearnProject.Scripts.DataPersistance;
 using Assets.MyLearnProject.Scripts.DataPersistence;
 using Assets.MyLearnProject.Scripts.PlayerScripts;
 using Assets.MyLearnProject.Scripts.UI;
-using System;
 using UnityEngine;
 
 namespace Assets.MyLearnProject.Scripts.Infrastructure
 {
-    public class GameManager : MonoBehaviour
+    public class GameManager
     {
-        [SerializeField] private AudioSystem _audio;
-        [SerializeField] private PrefabsCatalog _catalog;
-        [SerializeField] private Spawner _spawner;
-        [SerializeField] private Player _player;
-        [SerializeField] private GameUI _ui;
+        private readonly PlayerData _playerData;
+        private readonly Player _player;
+        private readonly Spawner _spawner;
+        private readonly GameUI _gameUI;
+        private readonly SaveService _saveService;
 
-        // чтобы настраивать в инспекторе временно здесь
-        [SerializeField] private PlayerData _playerData = new();
-
-        private int _startWave = 1;
-
-        private Pool _pool;
-        private Fabrica _fabrica;
-
-        private SaveService _saveService;
-       
-        private void Awake()
+        public GameManager(PlayerData playerData, Player player, Spawner spawner, GameUI gameUI, SaveService saveService)
         {
-            _pool = new Pool();
-            _fabrica = new Fabrica();
+            _playerData = playerData;
+            _player = player;
+            _spawner = spawner;
+            _gameUI = gameUI;
+            _saveService = saveService;
 
-            Time.timeScale = 1;
-
-            _playerData.ResetHearts();
+            SubscribeToEvents();
         }
 
-        private void OnEnable()
+        public void Init(GameSession gameSession)
         {
-            _playerData.HeartsFinished += GameOver;
+            _spawner.Difficulty = gameSession.Difficulty;
+            int startWave = 1;
 
-            _player.SkullIsPicked += OnSkullIsPicked;
-            _player.HeartIsPicked += OnHeartIsPicked;
+            if (gameSession.SaveData != null)
+            {
+                _playerData.Heart = gameSession.SaveData.Hearts;
+                _playerData.Score = gameSession.SaveData.Skulls;
+                startWave = gameSession.SaveData.Wave;
+            }
+            else
+            {
+                _playerData.ResetHearts();
+                _playerData.Score = 0;
+            }
 
-            _spawner.EnemyEscaped += OnEnemyEscaped;
-            _spawner.WaveStarted += OnWaveStarted;
+            StartGame(startWave);
         }
 
-        private void OnDisable()
+        public void UnsubscribeFromEvents()
         {
             _playerData.HeartsFinished -= GameOver;
 
@@ -58,51 +56,49 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
             _spawner.WaveStarted -= OnWaveStarted;
         }
 
-        private void Start()
+        private void StartGame(int startWave)
         {
-            _ui.StartGame(_playerData.Score, _playerData.Heart);
+            Time.timeScale = 1;
 
-            _spawner.Init(_pool, _fabrica, _catalog, _audio);
-            _spawner.StartGame(_startWave);
+            _gameUI.StartGame(_playerData.Score, _playerData.Heart);
+            _spawner.StartGame(startWave);
         }
 
-        public void Init(GameSession gameSession, SaveService saveService)
+        private void SubscribeToEvents()
         {
-            _spawner.Difficulty = gameSession.Difficulty;
-            _saveService = saveService;
+            _playerData.HeartsFinished += GameOver;
 
-            if (gameSession.SaveData!=null)
-            {
-                _playerData.Heart = gameSession.SaveData.Hearts;
-                _playerData.Score = gameSession.SaveData.Skulls;
-                _startWave = gameSession.SaveData.Wave;
-            }
+            _player.SkullIsPicked += OnSkullIsPicked;
+            _player.HeartIsPicked += OnHeartIsPicked;
+
+            _spawner.EnemyEscaped += OnEnemyEscaped;
+            _spawner.WaveStarted += OnWaveStarted;
         }
 
         private void OnWaveStarted(int wave)
         {
-            SaveData newSaveData = new(_spawner.Difficulty,_playerData.Heart,_playerData.Score,wave);
+            SaveData newSaveData = new(_spawner.Difficulty, _playerData.Heart, _playerData.Score, wave);
             _saveService.Save(newSaveData);
 
-            _ui.UpdateWaveTMP(wave);
+            _gameUI.UpdateWaveTMP(wave);
         }
 
         private void OnEnemyEscaped()
         {
             _playerData.Heart--;
-            _ui.UpdateHeartTMP(_playerData.Heart);
+            _gameUI.UpdateHeartTMP(_playerData.Heart);
         }
 
         private void OnHeartIsPicked()
         {
             _playerData.Heart++;
-            _ui.UpdateHeartTMP(_playerData.Heart);
+            _gameUI.UpdateHeartTMP(_playerData.Heart);
         }
 
         private void OnSkullIsPicked()
         {
             _playerData.Score++;
-            _ui.UpdateSkullsTMP(_playerData.Score);
+            _gameUI.UpdateSkullsTMP(_playerData.Score);
         }
 
         private void GameOver()
@@ -110,7 +106,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure
             _spawner.StopGame();
             _saveService.DeleteSave(_spawner.Difficulty);
             Time.timeScale = 0;
-            _ui.ShowGameOverScreen();
+            _gameUI.ShowGameOverScreen();
         }
     }
 }

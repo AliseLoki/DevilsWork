@@ -5,28 +5,23 @@ namespace Assets.MyLearnProject.Scripts.DI
 {
     public class DIContainer
     {
-        private readonly Dictionary<Type, object> _registeredObjects = new();
+        private readonly Dictionary<Type, object> _registeredServices = new();
 
         public void Register<T>(T instance)
         {
-            if (_registeredObjects.ContainsKey(typeof(T)))
-            {
-                throw new InvalidOperationException($"Type {typeof(T).Name} is already registered.");
-            }
+            if (instance == null)
+                throw new ArgumentNullException(nameof(instance), $"Type {typeof(T).Name} is null.");
 
-            _registeredObjects.Add(typeof(T), instance);
+            if (!_registeredServices.TryAdd(typeof(T), instance))
+                throw new InvalidOperationException($"Type {typeof(T).Name} is already registered.");
         }
 
         public T Resolve<T>()
         {
-            if (_registeredObjects.TryGetValue(typeof(T), out object instance))
-            {
-                return (T) instance;
-            }
-            else
-            {
-              throw new  InvalidOperationException($"Type {typeof(T).Name} is not registered.");
-            }
+            if (_registeredServices.TryGetValue(typeof(T), out object instance))
+                return (T)instance;
+
+            throw new InvalidOperationException($"Type {typeof(T).Name} is not registered.");
         }
     }
 }
