@@ -1,4 +1,5 @@
 ﻿using Assets.MyLearnProject.Scripts.Data.Enums;
+using Assets.MyLearnProject.Scripts.Enemies.FSMEnemy;
 using Assets.MyLearnProject.Scripts.Environment;
 using Assets.MyLearnProject.Scripts.Infrastructure.Audio;
 using System;
@@ -20,17 +21,17 @@ namespace Assets.MyLearnProject.Scripts.Enemies
         [SerializeField] private float _baseEnemySpeed = 2f;
         [SerializeField] private float _speedModifier = 0.3f;
 
-        [SerializeField] private float _height = 0.5f;
         [SerializeField] private float _minDistance = 0.1f;
+        [SerializeField] private float _height = 0.5f;
         [SerializeField] private float _stickingOutDuration = 0.5f;
         [SerializeField] private float _heightMultiplier = 2;
         [SerializeField] private float _deactivateTime = 3;
         [SerializeField] private int _maxEscapeDelay = 5;
         [SerializeField] private int _minEscapeDelay = 0;
 
-        private float _jumpHeight = 6;
-        private float _jumpDistance = 4;
-        private float _jumpDuration = 2f;
+        private readonly float _jumpHeight = 6;
+        private readonly float _jumpDistance = 4;
+        private readonly float _jumpDuration = 2f;
 
         private EnemyAnimator _enemyAnimator;
         private Transform _gatesTransform;
