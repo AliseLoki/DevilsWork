@@ -1,5 +1,6 @@
 ﻿using Assets.MyLearnProject.Scripts.Enemies;
 using Assets.MyLearnProject.Scripts.Infrastructure.Audio;
+using Assets.MyLearnProject.Scripts.Infrastructure.Coroutines;
 using Assets.MyLearnProject.Scripts.PopUps;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,14 +9,14 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
 {
     public class Factory
     {
-        public List<Enemy> CreateEnemies(AudioSystem audio, List<Transform> positions, Enemy enemyPrefab)
+        public List<Enemy> CreateEnemies(AudioSystem audio, List<Transform> positions, Enemy enemyPrefab, CoroutineRunner coroutineRunner)
         {
             List<Enemy> enemies = new();
             enemyPrefab.gameObject.SetActive(false);
 
             foreach (Transform point in positions)
             {
-                enemies.Add(CreateNewEnemy(audio, enemyPrefab, point));
+                enemies.Add(CreateNewEnemy(audio, enemyPrefab, point, coroutineRunner));
             }
 
             return enemies;
@@ -52,10 +53,10 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
             return popups;
         }
 
-        private Enemy CreateNewEnemy(AudioSystem audio, Enemy enemyPrefab, Transform point)
+        private Enemy CreateNewEnemy(AudioSystem audio, Enemy enemyPrefab, Transform point, CoroutineRunner coroutineRunner)
         {
             var newEnemy = Object.Instantiate(enemyPrefab);
-            newEnemy.InitPrefab(audio, point);
+            newEnemy.InitPrefab(audio, point,coroutineRunner);
             return newEnemy;
         }
 

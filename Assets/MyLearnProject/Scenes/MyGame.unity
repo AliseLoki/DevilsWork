@@ -6754,6 +6754,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1338237413}
   - component: {fileID: 1338237412}
+  - component: {fileID: 1338237414}
   m_Layer: 0
   m_Name: GameEntryPoint
   m_TagString: Untagged
@@ -6778,6 +6779,7 @@ MonoBehaviour:
   _spawner: {fileID: 1850603647}
   _player: {fileID: 361577110}
   _ui: {fileID: 2144249268}
+  _coroutineRunner: {fileID: 1338237414}
   _playerData:
     _maxHeart: 13
 --- !u!4 &1338237413
@@ -6795,6 +6797,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1338237414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338237411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f9e1387509d0c34fa70488a8fe134b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.MyLearnProject.Scripts.Infrastructure.Coroutines.CoroutineRunner
 --- !u!1001 &1448160992
 PrefabInstance:
   m_ObjectHideFlags: 0

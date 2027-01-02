@@ -1,6 +1,7 @@
 ﻿using Assets.MyLearnProject.Scripts.Data;
 using Assets.MyLearnProject.Scripts.Data.Enums;
 using Assets.MyLearnProject.Scripts.DataPersistence;
+using Assets.MyLearnProject.Scripts.Infrastructure.Coroutines;
 using Assets.MyLearnProject.Scripts.Infrastructure.Spawning;
 using Assets.MyLearnProject.Scripts.PlayerScripts;
 using Assets.MyLearnProject.Scripts.UI;
@@ -17,8 +18,9 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Controllers
         private readonly GameUI _gameUI;
         private readonly SaveService _saveService;
         private readonly GameSession _gameSession;
+        private readonly CoroutineRunner _coroutineRunner;
 
-        public GameManager(PlayerData playerData, Player player, Spawner spawner, GameUI gameUI, SaveService saveService, GameSession gameSession)
+        public GameManager(PlayerData playerData, Player player, Spawner spawner, GameUI gameUI, SaveService saveService, GameSession gameSession, CoroutineRunner coroutineRunner)
         {
             _playerData = playerData;
             _player = player;
@@ -26,6 +28,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Controllers
             _gameUI = gameUI;
             _saveService = saveService;
             _gameSession = gameSession;
+            _coroutineRunner = coroutineRunner;
 
             SubscribeToEvents();
         }
@@ -67,7 +70,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Controllers
             Time.timeScale = 1;
 
             _gameUI.StartGame(_playerData.Score, _playerData.Heart);
-            _spawner.StartGame(startWave, _gameSession.Difficulty);
+            _spawner.StartGame(startWave, _gameSession.Difficulty,_coroutineRunner);
         }
 
         private void SubscribeToEvents()

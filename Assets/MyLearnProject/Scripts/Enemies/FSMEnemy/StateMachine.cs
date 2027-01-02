@@ -7,13 +7,13 @@ namespace Assets.MyLearnProject.Scripts.Enemies.FSMEnemy
     {
         private IState _currentState;
 
-        private Dictionary<Type, IState> _states;
+        private readonly Dictionary<Type, IState> _states = new();
 
         public IState CurrentState => _currentState;
 
         public void AddState(IState state)
         {
-            _states.Add(GetType(), state);
+            _states.Add(state.GetType(), state);
         }
 
         public void SetState<T>() where T : IState

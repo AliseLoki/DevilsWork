@@ -3,6 +3,7 @@ using Assets.MyLearnProject.Scripts.Data.Enums;
 using Assets.MyLearnProject.Scripts.Enemies;
 using Assets.MyLearnProject.Scripts.Environment;
 using Assets.MyLearnProject.Scripts.Infrastructure.Audio;
+using Assets.MyLearnProject.Scripts.Infrastructure.Coroutines;
 using Assets.MyLearnProject.Scripts.PopUps;
 using System;
 using System.Collections.Generic;
@@ -16,7 +17,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
         [SerializeField] private List<Gate> _gates;
         [SerializeField] private List<Transform> _cauldrons;
         [SerializeField] private Transform _bonusPlatform;
-
+      
         private Factory _factory;
         private Pool _pool;
         private PrefabsCatalog _catalog;
@@ -45,11 +46,11 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
             _audio = audio;
         }
 
-        public void StartGame(int startWave, Difficulty difficulty)
+        public void StartGame(int startWave, Difficulty difficulty, CoroutineRunner coroutineRunner)
         {
             _difficulty = difficulty;
             _wave = startWave - 1;
-            InitializePool();
+            InitializePool(coroutineRunner);
             SetDifficultyForAllEnemies();
             SubscribeToEnemiesEvents();
             ActivateEnemies(_gates);
@@ -79,6 +80,7 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
                 enemy.InitGates(randomGate);
                 enemy.UpdatePosition();
                 enemy.IncreaseSpeed(_wave);
+                enemy.StartEnemyBehaviour();
                 enemy.gameObject.SetActive(true);
             }
         }
@@ -171,9 +173,9 @@ namespace Assets.MyLearnProject.Scripts.Infrastructure.Spawning
             return null;
         }
 
-        private void InitializePool()
+        private void InitializePool(CoroutineRunner coroutineRunner)
         {
-            _pool.AddEnemies(_factory.CreateEnemies(_audio, _cauldrons, _catalog.Enemy));
+            _pool.AddEnemies(_factory.CreateEnemies(_audio, _cauldrons, _catalog.Enemy,coroutineRunner));
             _pool.AddSkulls(_factory.CreateSkulls(_catalog.Skull, _catalog.SkullsAmount));
             _pool.AddPopUps(_factory.CreatePopUps(_catalog.PopUps, _bonusPlatform));
         }

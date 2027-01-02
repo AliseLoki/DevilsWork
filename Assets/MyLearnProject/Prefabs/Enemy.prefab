@@ -3200,7 +3200,6 @@ GameObject:
   - component: {fileID: 1466753349307661832}
   - component: {fileID: 6996762804235798169}
   - component: {fileID: 8583365831819785706}
-  - component: {fileID: 146642809799613961}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -3270,40 +3269,13 @@ MonoBehaviour:
   _enemySpeed: 2
   _baseEnemySpeed: 2
   _speedModifier: 0.3
-  _height: 0.5
   _minDistance: 0.1
+  _height: 0.5
   _stickingOutDuration: 0.5
   _heightMultiplier: 2
   _deactivateTime: 3
   _maxEscapeDelay: 5
   _minEscapeDelay: 0
---- !u!54 &146642809799613961
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3410661301293724693}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &3443336089835429242
 GameObject:
   m_ObjectHideFlags: 0
